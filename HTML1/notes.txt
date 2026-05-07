@@ -1,0 +1,246 @@
+HTML Mental Model
+Think of HTML like making a document outline.
+Before writing tags, ask:
+what is the main title? what are the main secitons? which parts are text, links, images, lists, or forms? Is this content meaningful, or just a generic container?
+HTML is just about making the outline of the content that is understandable and organized.
+
+Basic HTML Page:
+<!DOCTYPE html>
+// wraps entire page
+<html>
+    // contains info about the page. does not actually appear directly on the page.
+    <head>
+        // sets browser tab title
+        <title> My First Page</title>
+    <head>
+    // contains visible content that users see
+    <body>
+        <h1>Hello, world!</h1>
+        <p>This is my first webpage.</p>
+    <body>
+<html>
+
+
+
+HTML Elements:
+<tagname>Content goes here</tagname>
+Most elements use opening/closing tags.
+<p>This is a paragraph</p>
+Some elements do not.
+<img src="profile.jpg" alt="A photo of me">
+
+HTML Attributes: provide extra info in elements
+e.g. above, src and alt are attributes.
+
+Comments
+<!-- This is a comment -->
+
+Headings - use to create structure, e.g.
+h1: My Personal Profile
+  h2: About Me
+  h2: Hobbies
+  h2: Contact
+<h1>Main page title</h1>
+<h2>Section title</h2>
+<h3>Subsection title</h3>
+
+
+
+Links: <a>
+<a href="https://developer.mozilla.org/">Visit MDN</a>
+href tells browser where the link goes.
+To open in a new tab:
+<a href="https://developer.mozilla.org/" target="_blank">Visit MDN</a>
+For security when using target="_blank",
+<a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">
+  Visit MDN
+</a>
+
+
+
+Images: <img>
+<img src="profile.jpg" alt="A profile photo">
+src is the image path/URL
+alt = description displayed if image fails to load. can be empty string ""
+
+
+
+Lists:
+Unordered lists (when order doesn't matter):
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+
+Ordered lists:
+<ol>
+  <li>Open your code editor</li>
+  <li>Create an HTML file</li>
+  <li>Open it in the browser</li>
+</ol>
+
+
+
+Buttons:
+<button>Submit Form</button>
+For now, button doesn't do anything. JS handles the behavior.
+Note: use links for navigation. Use buttons for action.
+
+
+
+Forms:
+Collects user input
+Example:
+<form>
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text">
+
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email">
+
+  <button type="submit">Send</button> // submits the input entered into the form
+</form>
+
+label: <label for="...">Name</label>
+<label for="email">Email</label>
+Displays text on the screen and connects to the input using for and id.
+clicking the label focuses the input
+
+input: <input id="..." type="..."> creates one-line textbox
+
+name: gives a value a key when submitted. if you leave out name, the input value will not be included properly in the form data submission.
+
+Common input types
+<input type="text"> # normal text field
+<input type="email"> # browser can check whether user typed something email-like
+<input type="password"> // browser hides characters
+<input type="number">
+<input type="date"> # date picker
+<input type="checkbox">
+<input type="radio">
+
+Textarea for longer messages:
+<label for="message">Message</label>
+<textarea id="message"></textarea>
+
+Dropdown:
+<label for="topic">Topic</label>
+<select id="topic">
+  <option>General</option>
+  <option>Project idea</option>
+  <option>Question</option>
+</select>
+
+Semantic HTML
+Semantic HTML means using tags that describe the meaning of content, rather than using <div> everywhere.
+Example:
+<header>
+  <h1>My Profile</h1>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am learning web development.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form>
+      ...
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Made by Alex</p>
+</footer>
+
+These are used to group elements together.
+
+Common semantic tags:
+
+header
+Top area of a page or section.
+
+nav
+Navigation links.
+
+main
+The main unique content of the page. Usually one per page.
+
+section
+A themed section of content.
+
+article
+A self-contained piece of content, like a blog post or card.
+
+footer
+Bottom area of a page or section.
+
+div
+Generic container. Use it when no semantic tag fits.
+
+HTML Example: Personal Profile Page
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Alex's Profile</title>
+  </head>
+  <body>
+    <header>
+      <h1>Alex Liu</h1>
+      <p>Future full-stack developer.</p>
+    </header>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+      <section id="about">
+        <h2>About Me</h2>
+        <p>I am learning HTML, CSS, and JavaScript.</p>
+        <img src="profile.jpg" alt="Alex smiling outdoors">
+      </section>
+
+      <section id="skills">
+        <h2>Skills I Am Learning</h2>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Contact Me</h2>
+
+        <form>
+          <label for="name">Name</label>
+          <input id="name" type="text">
+
+          <label for="email">Email</label>
+          <input id="email" type="email">
+
+          <label for="message">Message</label>
+          <textarea id="message"></textarea>
+
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by Alex</p>
+    </footer>
+  </body>
+</html>
