@@ -1,0 +1,216 @@
+CSS - Cascading Style Sheets
+HTML defines what things are. CSS defines how they look (e.g. colors, fonts, spacing, borders, layout, and basic responsiveness)
+
+
+Three ways to connect CSS to HTML
+1. Inline CSS
+<p style="color: blue;">Hello</p>
+Recommended to avoid this most of time, gets messy
+
+2. Internal CSS
+Inside HTML file,
+<head>
+  <style>
+    p {
+      color: blue;
+    }
+  </style>
+</head>
+Okay for tiny experiments
+
+3. External CSS
+Best Practice - use a separate CSS file (stylesheet) that is linked in the head of the HTML file
+Put <link rel="stylesheet" href="style.css"> inside <head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+Create a separate file called style.css
+
+
+
+CSS Rule Structure:
+A CSS rule looks like:
+selector {
+  property: value;
+}
+Selectors choose which HTML elements to style (e.g. p, h1, etc.)
+Example:
+p {
+  color: blue;
+  font-size: 18px;
+}
+Means select all <p> elements and make the text blue and 18px
+
+
+
+Class selector:
+Classes are reusable labels that can be selected in CSS to style (e.g. for styling a specific types of paragraphs but not all p's)
+In HTML: <p class="tagline">AI Engineer</p>
+In CSS:
+.tagline {
+  color: gray;
+}
+
+
+
+ID selector:
+Targets one unique element (e.g. one specifc paragraph in the whole website)
+Mostly used for anchors / special one-off cases. Prefer classes for styling.
+In HTML: <section id="about">
+In CSS:
+#about {
+  background-color: lightgray;
+}
+
+
+
+Descendant selector:
+Styles elements inside another element
+nav a {
+    color: black;
+}
+Style all <a> tags inside <nav>
+
+
+
+Box Model:
+Every element is basically a box.
+The box contains:
+-content
+-padding (space inside the box)
+-border (line around the box)
+-margin (space outside the box, i.e. space between elemtns)
+Example:
+section {
+    padding: 20px;
+    border: 1px solid black;
+    margin-bottom: 20px;
+}
+
+
+
+Common CSS Properties (inside a selector chunk e.g. p {...}):
+Text color = color: #333333;
+Background color = background-color: #f5f5f5;
+Font family = font-family: Arial, sans-serif;
+Font size = font-size: 40px'
+Text alignment = text-align: center;
+Width: width: 800px;
+-Better: max-width: 800px; (allows page to shrink on smaller screens)
+Marging auto (centers the main content horizontally): margin: 0 auto;
+
+
+
+Universal Box-Sizing Rule
+Put at top of almost every CSS file:
+* {
+    box-sizing: border-box;
+}
+Makes sizing easier b/c padding and borders are included in the element's width
+Even better, after this, add
+body {
+    margin: 0;
+}
+Without this, The browser by default adds default body margin. margin: 0 removes it.
+
+
+
+Images
+Prevents images from overflowing their container:
+img {
+  max-width: 100%;
+  height: auto;
+}
+e.g. 
+<img class="profile-image" src="IMG_0618.PNG" alt="Portrait of Andrew Liu">
+.profile-image {
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+object-fit: cover makes the image fill the box without stretching
+border-radius: 50% makes it circular
+
+
+Form Styling (basic template):
+form {
+  display: grid;
+  gap: 12px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid #cccccc;
+}
+
+textarea {
+  min-height: 120px;
+}
+
+button {
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+  background-color: #1f2937;
+  color: white;
+  border: none;
+}
+
+display: grid with gap is a clean way to stack form elements
+
+Pseudo-Classes
+For styling special states (e.g. when you hover over a buton, when you hover over a nav link)
+Hover:
+nav a:hover {
+  color: blue;
+}
+button:hover {
+  background-color: #374151;
+}
+
+Focus:
+input:focus,
+textarea:focus {
+  outline: 2px solid #2563eb;
+}
+Matters when users click/tab into a field
+
+Flexbox Preview
+Flexbox is for arranging items in a row/column. basically it is for aligning items/
+Example:
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+# display: flex puts children in a flexible layouyt
+# justify-content: center centers them horizontally
+gap: 16px: space between them
+
+Then you don't need
+nav a {
+  margin: 0 10px;
+}
+
+
+
+Responsive Design
+A media query changes styles based on screen size
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+  }
+
+  header {
+    padding: 28px 16px;
+  }
+}
+# if the screen is 600px wide or smaller, srtack nav links vertically and reduce header padding
