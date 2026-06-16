@@ -1,0 +1,122 @@
+.container {
+    display: flex;
+}
+once you put display:flex on a parent, its direct children become flex items
+
+Example:
+<div class="skills"> {
+    <div>HTML</div>
+    <div>CSS</div>
+    <div>JavaScript</div>
+}
+
+.skills {
+    display: flex;
+}
+Now the three child divs sit in a row by default
+
+Concept: main axis vs cross axis
+.container {
+  display: flex;
+  flex-direction: row;
+}
+main axis = horizontal
+cross axis = vertical
+So:
+justify-content controls horizontal alignment
+align-items controls vertical alignment
+
+But if you switch to flex-direction: column
+Then:
+main axis = vertical
+cross axis = horizontal
+So:
+justify-content controls the vertical alignment
+align-items controls the horizontal alignment
+
+
+Core Flexbox Properties
+1. display: flex;
+Turns the element into a flex container
+nav {
+    display: flex;
+}
+
+2. flex-direction: row/column;
+Controls the main direction
+.container {
+    flex-direction: row; # items go left to right. This is default.
+}
+.container {
+    flex-direction: column; # items stack top to bottom
+}
+
+3. justify-content
+Controls alignment along the main axis. If direction is row, main axis is horizontal
+.container {
+    display: flex;
+    justify-content: center;
+}
+
+Common values:
+justify-content: flex-start;
+justify-content: center;
+justify-content: flex-end;
+justify-content: space-between;
+justify-content: space-around;
+justify-content: space-evenly;
+
+Example: centers nav links horizonatlly
+nav {
+  display: flex;
+  justify-content: center;
+}
+Example: centers nav links vertically
+nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+4. align-items
+Controls alignment along the cross axis. Basically the same as justify-content but for cross axis
+If direction is row, cross axis is vertical. If direciton is column, cross axis is horizontal.
+.container {
+    display: flex;
+    align-items: center;
+}
+
+Common values:
+align-items: stretch;
+align-items: flex-start;
+align-items: center;
+align-items: flex-end;
+
+Useful for vertical centering
+E.g.
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+5. gap
+Adds space between flex items
+.container {
+    display: flex;
+    gap: 16px;
+}
+# use gap instead of adding margins to every child
+
+6. flex-wrap
+Allows items to wrap onto new lines
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+# prevents items from overflowing. with wrapping. they move to the next line.
+useful for skill tags, cards, nav links, buttons
+
+
